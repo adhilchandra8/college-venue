@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Login | Venue Booking System</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f6f9;
+}
+
+.navbar{
+background:#2c3e50;
+padding:15px;
+}
+
+.nav-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:1000px;
+margin:auto;
+}
+
+.logo{
+color:white;
+font-size:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.nav-link{
+color:white;
+margin-left:15px;
+text-decoration:none;
+}
+
+.auth-section{
+display:flex;
+justify-content:center;
+align-items:center;
+height:85vh;
+}
+
+.auth-container{
+display:flex;
+width:900px;
+background:white;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.auth-card{
+width:50%;
+padding:30px;
+}
+
+.auth-side{
+width:50%;
+background:#3498db;
+color:white;
+padding:30px;
+}
+
+.auth-header h1{
+margin-bottom:5px;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+.form-group input{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+.password-input{
+display:flex;
+}
+
+.toggle-password{
+background:none;
+border:none;
+cursor:pointer;
+margin-left:5px;
+}
+
+.btn{
+padding:10px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+.btn-primary{
+background:#3498db;
+color:white;
+width:100%;
+}
+
+.btn-google{
+background:#ea4335;
+color:white;
+width:100%;
+margin-top:10px;
+}
+
+.auth-divider{
+text-align:center;
+margin:15px 0;
+}
+
+.auth-divider span{
+background:white;
+padding:0 10px;
+}
+
+.feature-item{
+display:flex;
+margin-top:15px;
+}
+
+.feature-item i{
+margin-right:10px;
+}
+
+.demo-credentials{
+text-align:center;
+padding:15px;
+background:#ecf0f1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="nav-container">
+
+<a href="#" class="logo">
+<i class="fas fa-calendar-alt"></i> VenueBook
+</a>
+
+<div>
+<a href="#" class="nav-link">Home</a>
+<a href="#" class="nav-link">Register</a>
+</div>
+
+</div>
+</nav>
+
+
+<section class="auth-section">
+
+<div class="auth-container">
+
+<div class="auth-card">
+
+<div class="auth-header">
+<h1><i class="fas fa-sign-in-alt"></i> User Login</h1>
+<p>Access your venue booking account</p>
+</div>
+
+
+<form id="loginForm">
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+
+<div class="password-input">
+
+<input type="password" id="password" required>
+
+<button type="button" class="toggle-password" id="togglePassword">
+<i class="fas fa-eye"></i>
+</button>
+
+</div>
+
+</div>
+
+<button type="submit" class="btn btn-primary">
+<i class="fas fa-sign-in-alt"></i> Login
+</button>
+
+<div class="auth-divider">
+<span>or</span>
+</div>
+
+<button type="button" class="btn btn-google">
+<i class="fab fa-google"></i> Continue with Google
+</button>
+
+</form>
+
+</div>
+
+
+<div class="auth-side">
+
+<h2><i class="fas fa-calendar-alt"></i> Book Venues Easily</h2>
+
+<p>Login to access smart venue booking system</p>
+
+<div class="feature-item">
+<i class="fas fa-search"></i>
+<div>
+<h4>Search Venues</h4>
+<p>Find venues easily</p>
+</div>
+</div>
+
+<div class="feature-item">
+<i class="fas fa-clock"></i>
+<div>
+<h4>Real-time Availability</h4>
+<p>Check available time slots</p>
+</div>
+</div>
+
+<div class="feature-item">
+<i class="fas fa-chart-line"></i>
+<div>
+<h4>Booking History</h4>
+<p>Track your bookings</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="demo-credentials">
+<p>Email: <b>user@demo.com</b> | Password: <b>password123</b></p>
+</div>
+
+
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let demoEmail="user@demo.com";
+let demoPassword="password123";
+
+if(email===demoEmail && password===demoPassword){
+
+alert("Login Successful");
+
+window.location.href="user-dashboard.html";
+
+}
+else{
+
+alert("Invalid Email or Password");
+
+}
+
+});
+
+
+document.getElementById("togglePassword").addEventListener("click",function(){
+
+let password=document.getElementById("password");
+
+if(password.type==="password"){
+password.type="text";
+}
+else{
+password.type="password";
+}
+
+});
+
+</script>
+
+
+</body>
+</html>

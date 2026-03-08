@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venue Booking System | Smart Venue Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calendar.css">
+    <style>
+        /* Additional calendar styles to ensure proper display */
+        .calendar-preview {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-header span {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .weekdays div {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #666;
+            padding: 5px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 5px;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .calendar-day.booked {
+            background: #ff4757;
+            color: white;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .calendar-day.booked::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .calendar-day.other-month {
+            color: #adb5bd;
+            background: #f1f3f5;
+        }
+
+        .calendar-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+        }
+
+        .legend-color.available {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+
+        .legend-color.booked {
+            background: #ff4757;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .calendar-preview {
+                padding: 15px;
+            }
+            
+            .calendar-day {
+                font-size: 0.8rem;
+            }
+            
+            .weekdays div {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .calendar-preview {
+                padding: 10px;
+            }
+            
+            .calendar-day {
+                font-size: 0.7rem;
+            }
+            
+            .legend-item {
+                font-size: 0.7rem;
+            }
+        }
+
+        .calendar-day:not(.other-month):hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <span>VenueBook</span>
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="view-venues.html" class="nav-link"><i class="fas fa-building"></i> Venues</a>
+                <a href="#features" class="nav-link"><i class="fas fa-star"></i> Features</a>
+                <a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <div class="auth-buttons">
+                    <a href="user-login.html" class="btn btn-outline"><i class="fas fa-user"></i> User Login</a>
+                    <a href="admin-login.html" class="btn btn-primary"><i class="fas fa-lock"></i> Admin Login</a>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Fixed Calendar -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Smart Venue Booking & Management System</h1>
+                <p class="hero-subtitle">Streamline venue reservations for colleges, conference rooms, and sports complexes with our intelligent booking platform.</p>
+                <div class="hero-buttons">
+                    <a href="user-register.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-user-plus"></i> Register Now
+                    </a>
+                    <a href="view-venues.html" class="btn btn-secondary btn-large">
+                        <i class="fas fa-search"></i> Browse Venues
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="dashboard-preview">
+                    <div class="calendar-preview">
+                        <div class="calendar-header">
+                            <span>October 2024</span>
+                        </div>
+                        <div class="weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div class="calendar-grid">
+                            <!-- September 29-30 (previous month) -->
+                            <div class="calendar-day other-month">29</div>
+                            <div class="calendar-day other-month">30</div>
+                            <!-- October 1-31 -->
+                            <div class="calendar-day">1</div>
+                            <div class="calendar-day">2</div>
+                            <div class="calendar-day">3</div>
+                            <div class="calendar-day">4</div>
+                            <div class="calendar-day">5</div>
+                            <div class="calendar-day">6</div>
+                            <div class="calendar-day">7</div>
+                            <div class="calendar-day">8</div>
+                            <div class="calendar-day">9</div>
+                            <div class="calendar-day">10</div>
+                            <div class="calendar-day">11</div>
+                            <div class="calendar-day">12</div>
+                            <div class="calendar-day">13</div>
+                            <div class="calendar-day">14</div>
+                            <div class="calendar-day">15</div>
+                            <div class="calendar-day booked">16</div>
+                            <div class="calendar-day booked">17</div>
+                            <div class="calendar-day booked">18</div>
+                            <div class="calendar-day booked">19</div>
+                            <div class="calendar-day booked">20</div>
+                            <div class="calendar-day booked">21</div>
+                            <div class="calendar-day booked">22</div>
+                            <div class="calendar-day booked">23</div>
+                            <div class="calendar-day booked">24</div>
+                            <div class="calendar-day booked">25</div>
+                            <div class="calendar-day booked">26</div>
+                            <div class="calendar-day booked">27</div>
+                            <div class="calendar-day booked">28</div>
+                            <div class="calendar-day">29</div>
+                            <div class="calendar-day">30</div>
+                            <div class="calendar-day">31</div>
+                            <!-- November 1-2 (next month) -->
+                            <div class="calendar-day other-month">1</div>
+                            <div class="calendar-day other-month">2</div>
+                        </div>
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="legend-color available"></span> Available</span>
+                            <span class="legend-item"><span class="legend-color booked"></span> Booked</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Easy Booking</h3>
+                    <p>View available venues, check availability by date/time, and book instantly with confirmation.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Smart Notifications</h3>
+                    <p>Get email/SMS notifications for booking confirmations, reminders, and updates.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Calendar View</h3>
+                    <p>Visual calendar interface to see all bookings at a glance with color-coded status.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Advanced Reports</h3>
+                    <p>Generate detailed reports on venue usage, booking history, and analytics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Rating System</h3>
+                    <p>Provide feedback and ratings after venue usage to help others make decisions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Admin Control</h3>
+                    <p>Comprehensive admin panel to manage venues, bookings, and user requests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User/Admin Modules Section -->
+    <section class="modules">
+        <div class="container">
+            <h2 class="section-title">User & Admin Modules</h2>
+            <div class="modules-container">
+                <div class="module-card user-module">
+                    <h3><i class="fas fa-user"></i> User Module</h3>
+                    <ul class="module-features">
+                        <li><i class="fas fa-check-circle"></i> Register/Login System</li>
+                        <li><i class="fas fa-check-circle"></i> View Venue List with Filters</li>
+                        <li><i class="fas fa-check-circle"></i> Check Availability by Date/Time</li>
+                        <li><i class="fas fa-check-circle"></i> Book Venue & Get Confirmation</li>
+                        <li><i class="fas fa-check-circle"></i> Booking History & Status Tracking</li>
+                        <li><i class="fas fa-check-circle"></i> Rate & Review Venues</li>
+                    </ul>
+                    <a href="user-login.html" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Access User Portal
+                    </a>
+                </div>
+                <div class="module-card admin-module">
+                    <h3><i class="fas fa-user-shield"></i> Admin Module</h3>
+                    <ul class="module-features">
+                        <li><i class="fas fa-check-circle"></i> Add/Edit/Delete Venues</li>
+                        <li><i class="fas fa-check-circle"></i> View All Bookings</li>
+                        <li><i class="fas fa-check-circle"></i> Approve/Reject Booking Requests</li>
+                        <li><i class="fas fa-check-circle"></i> Conflict Detection System</li>
+                        <li><i class="fas fa-check-circle"></i> Generate Detailed Reports</li>
+                        <li><i class="fas fa-check-circle"></i> Manage User Accounts</li>
+                    </ul>
+                    <a href="admin-login.html" class="btn btn-secondary">
+                        <i class="fas fa-lock"></i> Access Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-building"></i>
+                    <h3 id="venueCount">25+</h3>
+                    <p>Venues Available</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3 id="bookingCount">1,200+</h3>
+                    <p>Bookings Completed</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="userCount">500+</h3>
+                    <p>Registered Users</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3 id="ratingCount">4.8</h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-calendar-alt"></i> VenueBook</h3>
+                    <p>Smart venue booking and management system for educational institutions, corporate offices, and event spaces.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="view-venues.html">Browse Venues</a>
+                    <a href="user-login.html">User Login</a>
+                    <a href="admin-login.html">Admin Login</a>
+                    <a href="#features">Features</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@venuebook.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Venue Booking System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="util.js"></script>
+    
+</body>
+</html>
